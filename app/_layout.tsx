@@ -1,24 +1,38 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
-
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+import "../global.css";
+import { Stack } from "expo-router";
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <Stack>
+      <Stack.Screen
+        name="index"
+        options={{
+          headerTitle: "Pokedex",
+          headerStyle: { backgroundColor: "#f8f8f8" },
+          headerTitleAlign: "center",
+          headerTitleStyle: {
+            fontWeight: "bold",
+            color: "#333",
+          },
+        }}
+      />
+      <Stack.Screen
+        name="pokemon/[pokemon]"
+        options={({ route }: any) => ({
+          headerTitle: route.params?.pokemon
+            ? route.params.pokemon.charAt(0).toUpperCase() +
+              route.params.pokemon.slice(1)
+            : "Pokemon",
+          headerStyle: { backgroundColor: "#f8f8f8" },
+          headerTitleAlign: "center",
+          headerTitleStyle: {
+            fontWeight: "bold",
+            color: "#333",
+          },
+          headerBackButtonDisplayMode: "minimal",
+          presentation: "modal",
+        })}
+      />
+    </Stack>
   );
 }
