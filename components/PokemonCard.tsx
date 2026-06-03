@@ -38,7 +38,7 @@ const PokemonCard = ({ url, loading }: { url: string; loading: boolean }) => {
         // @ts-ignore
         router.push(`/pokemon/${pokemon?.name}`);
       }}
-      style={[styles.card, { backgroundColor: backgroundColor + 70 }]}
+      style={[styles.card, { backgroundColor: backgroundColor + 90 }]}
       activeOpacity={0.85}
     >
       {/* ID Badge - Top Right */}
@@ -67,7 +67,10 @@ const PokemonCard = ({ url, loading }: { url: string; loading: boolean }) => {
               key={type.type.name}
               style={[
                 styles.typeBadge,
-                { backgroundColor: "rgba(0, 0, 0, 0.2)" },
+                {
+                  backgroundColor:
+                    Colors[type.type.name as keyof typeof Colors],
+                },
               ]}
             >
               <Text style={styles.typeText}>{type.type.name}</Text>

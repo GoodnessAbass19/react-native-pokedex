@@ -7,13 +7,14 @@ export default function RootLayout() {
       <Stack.Screen
         name="index"
         options={{
-          headerTitle: "Pokedex",
-          headerStyle: { backgroundColor: "#f8f8f8" },
-          headerTitleAlign: "center",
-          headerTitleStyle: {
-            fontWeight: "bold",
-            color: "#333",
-          },
+          headerShown: false,
+          // headerTitle: "Pokedex",
+          // headerStyle: { backgroundColor: "#f8f8f8" },
+          // headerTitleAlign: "center",
+          // headerTitleStyle: {
+          //   fontWeight: "bold",
+          //   color: "#333",
+          // },
         }}
       />
       <Stack.Screen

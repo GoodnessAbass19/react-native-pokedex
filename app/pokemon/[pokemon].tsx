@@ -65,7 +65,7 @@ const PokemonDetail = () => {
     >
       {/* Hero Section - Image Background */}
       <View
-        style={[styles.heroSection, { backgroundColor: backgroundColor + 80 }]}
+        style={[styles.heroSection, { backgroundColor: backgroundColor + 90 }]}
       >
         <View style={styles.heroOverlay} />
         <View
@@ -91,7 +91,13 @@ const PokemonDetail = () => {
           {pokemon?.types.map((type) => (
             <View
               key={type.type.name}
-              style={[styles.typeBadge, { backgroundColor }]}
+              style={[
+                styles.typeBadge,
+                {
+                  backgroundColor:
+                    Colors[type.type.name as keyof typeof Colors],
+                },
+              ]}
             >
               <Text style={styles.typeText}>{type.type.name}</Text>
             </View>
@@ -230,7 +236,7 @@ const styles = StyleSheet.create({
     resizeMode: "contain",
   },
   contentSection: {
-    paddingHorizontal: 20,
+    paddingHorizontal: 16,
     paddingTop: 20,
     gap: 18,
   },
@@ -340,8 +346,8 @@ const styles = StyleSheet.create({
   statRow: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 10,
-    paddingVertical: 10,
+    gap: 6,
+    paddingVertical: 8,
   },
   statLabel: {
     fontSize: 12,
